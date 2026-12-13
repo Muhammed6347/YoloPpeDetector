@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageEnhance
+import pytest
 import yaml
 
 from yolo_ppe.download_data import CLASS_NAMES
@@ -115,6 +116,7 @@ def test_verify_no_leakage_catches_injected_cross_split_leak(tmp_path: Path) -> 
     assert len(report.cross_split_near_duplicates) == 1
 
 
+@pytest.mark.local_data
 def test_real_split_dataset_is_leak_free_and_balanced() -> None:
     """Verify the generated data/split and configs/dataset.yaml have zero data leakage."""
     project_root = Path(__file__).resolve().parents[1]

@@ -7,6 +7,7 @@ import pytest
 from yolo_ppe.env_check import collect_environment_report, recommend_yolo_m_config
 
 
+@pytest.mark.local_data
 def test_environment_packages_and_cuda_ready() -> None:
     """Verify core libraries are importable and CUDA GPU is detected."""
     report = collect_environment_report()

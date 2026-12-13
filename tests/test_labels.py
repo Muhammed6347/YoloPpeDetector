@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from PIL import Image
+import pytest
 
 from yolo_ppe.download_data import DATASET_NAME
 from yolo_ppe.validate_labels import (
@@ -96,6 +97,7 @@ def test_audit_detects_missing_and_orphan_labels_and_renders_samples(tmp_path: P
     assert rendered[0].exists()
 
 
+@pytest.mark.local_data
 def test_real_construction_ppe_labels_have_no_critical_errors() -> None:
     """Verify the real downloaded Construction-PPE dataset has zero critical label errors."""
     project_root = Path(__file__).resolve().parents[1]

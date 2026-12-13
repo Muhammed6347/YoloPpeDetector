@@ -61,6 +61,7 @@ def test_missing_weights_raises_clear_error(tmp_path: Path) -> None:
         )
 
 
+@pytest.mark.local_data
 def test_real_test_evaluation_report_exists_and_is_leak_free() -> None:
     """Verify the completed unseen test-set evaluation report and prediction visuals."""
     project_root = Path(__file__).resolve().parents[1]

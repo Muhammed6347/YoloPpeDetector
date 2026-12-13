@@ -71,6 +71,7 @@ def test_parse_results_csv_finds_best_epoch(tmp_path: Path) -> None:
     assert parsed["best_val_metrics"]["mAP50_95"] == 0.41
 
 
+@pytest.mark.local_data
 def test_trained_yolo11m_artifacts_exist_after_training() -> None:
     """Skip before training; once train_summary.json exists, verify >20 epochs and weights."""
     project_root = Path(__file__).resolve().parents[1]

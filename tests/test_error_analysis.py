@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from PIL import Image
+import pytest
 
 from yolo_ppe.error_analysis import (
     PixelBox,
@@ -63,6 +64,7 @@ def test_render_side_by_side_comparison_creates_image(tmp_path: Path) -> None:
     assert out_path.stat().st_size > 1000
 
 
+@pytest.mark.local_data
 def test_real_error_analysis_report_exists() -> None:
     """Verify the completed unseen test-set TP/FP/FN error analysis artifacts."""
     project_root = Path(__file__).resolve().parents[1]

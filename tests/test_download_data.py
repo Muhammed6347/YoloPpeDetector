@@ -54,6 +54,7 @@ def test_download_preserves_existing_raw_data(tmp_path: Path) -> None:
     assert sentinel.read_bytes() == b"keep-me"
 
 
+@pytest.mark.local_data
 def test_downloaded_construction_ppe_ready() -> None:
     """Verify the actual downloaded Construction-PPE raw dataset is present."""
     project_root = Path(__file__).resolve().parents[1]
