@@ -155,6 +155,7 @@ def generate_markdown_report(
     train_summary: Dict[str, Any],
     output_path: Path,
     test_eval_report: Dict[str, Any] | None = None,
+    error_analysis_report: Dict[str, Any] | None = None,
 ) -> Path:
     """Write a scientifically accurate Turkish project report from real verified outputs."""
     tm = train_summary["training_metrics"]
@@ -230,6 +231,26 @@ def generate_markdown_report(
             ]
         )
 
+    if error_analysis_report is not None:
+        om = error_analysis_report["overall_micro"]
+        lines.extend(
+            [
+                "",
+                f"## 6. Nitel Hata Analizi (`test` Kümesi, `conf >= {error_analysis_report['conf_threshold']}`, `IoU >= {error_analysis_report['iou_threshold']}`)",
+                "",
+                f"- **Toplam (Micro):** `TP = {om['tp']}` | `FP = {om['fp']}` | `FN = {om['fn']}` | `Precision = {om['precision']:.4f}` | `Recall = {om['recall']:.4f}` | `F1 = {om['f1']:.4f}`",
+                "- **Ana bulgu:** Eksik KKD sınıflarında (`no_helmet`, `no_gloves`, `no_boots`, `no_vest`) `Precision` yüksek (`0.84–0.89`), ana iyileştirme alanı uzak/küçük kutulardaki kaçırılan tespitlerdir (`FN` / `Recall`).",
+                "",
+                "| Sınıf (En Düşük F1 Önce) | TP | FP | FN | Precision | Recall | F1 |",
+                "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+            ]
+        )
+        for row in error_analysis_report.get("per_class_tp_fp_fn_hardest_first", []):
+            lines.append(
+                f"| `{row['class_name']}` | {row['tp']} | {row['fp']} | {row['fn']} | "
+                f"{row['precision']:.4f} | {row['recall']:.4f} | {row['f1']:.4f} |"
+            )
+
     lines.append("")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text("\n".join(lines), encoding="utf-8")
@@ -242,6 +263,7 @@ def build_project_report(project_root: Path) -> Dict[str, str]:
     split_manifest_path = project_root / "data" / "split" / "split_manifest.json"
     train_summary_path = project_root / "outputs" / "train_summary.json"
     test_eval_path = project_root / "outputs" / "test_eval" / "test_evaluation_report.json"
+    error_analysis_path = project_root / "outputs" / "error_analysis" / "error_analysis_report.json"
 
     for required in (label_audit_path, split_manifest_path, train_summary_path):
         if not required.exists():
@@ -253,6 +275,11 @@ def build_project_report(project_root: Path) -> Dict[str, str]:
     test_eval = (
         json.loads(test_eval_path.read_text(encoding="utf-8"))
         if test_eval_path.exists()
+        else None
+    )
+    error_analysis = (
+        json.loads(error_analysis_path.read_text(encoding="utf-8"))
+        if error_analysis_path.exists()
         else None
     )
 
@@ -270,6 +297,7 @@ def build_project_report(project_root: Path) -> Dict[str, str]:
         train_summary=train_summary,
         output_path=report_dir / "PROJECT_REPORT.md",
         test_eval_report=test_eval,
+        error_analysis_report=error_analysis,
     )
 
     return {

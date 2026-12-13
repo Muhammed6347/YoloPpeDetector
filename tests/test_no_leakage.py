@@ -145,9 +145,12 @@ def test_real_split_dataset_is_leak_free_and_balanced() -> None:
             f"'{split_name}' kumesinde eksik siniflar var: {set(CLASS_NAMES.keys()) - present}"
         )
 
-    # Validate generated Ultralytics dataset YAML
+    # Validate generated portable Ultralytics dataset YAML (no hardcoded absolute path)
     cfg = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
-    assert cfg["train"] == "images/train"
-    assert cfg["val"] == "images/val"
-    assert cfg["test"] == "images/test"
+    assert "path" not in cfg
+    assert cfg["train"].endswith("images/train")
+    assert cfg["val"].endswith("images/val")
+    assert cfg["test"].endswith("images/test")
+    assert not Path(cfg["train"]).is_absolute()
+    assert (yaml_path.parent / cfg["train"]).resolve().exists()
     assert len(cfg["names"]) == 12

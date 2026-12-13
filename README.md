@@ -62,6 +62,17 @@ Tek bir görüntüde sessizce (CPU ile bile) hızlı tahmin yapmak için:
 .\.venv\Scripts\python.exe -m yolo_ppe.evaluate --image data\split\images\test\<goruntu.jpg> --device cpu
 ```
 
+### 7. Ground-Truth vs. Tahmin Hata Analizi (`TP / FP / FN`)
+```powershell
+.\.venv\Scripts\python.exe -m yolo_ppe.error_analysis
+.\.venv\Scripts\python.exe -m yolo_ppe.report
+```
+
+### 8. İnteraktif Streamlit Web Demosu (Fotoğraf Yükle + KKD İhlal Uyarısı)
+```powershell
+.\.venv\Scripts\streamlit.exe run src\yolo_ppe\app.py
+```
+
 ## Otomatik Testler
 ```powershell
 .\.venv\Scripts\pytest.exe -v

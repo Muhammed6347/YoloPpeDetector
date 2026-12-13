@@ -1,7 +1,6 @@
-path: C:\Projects\YoloPpeDetector\data\split
-train: images/train
-val: images/val
-test: images/test
+train: ../data/split/images/train
+val: ../data/split/images/val
+test: ../data/split/images/test
 names:
   0: helmet
   1: gloves

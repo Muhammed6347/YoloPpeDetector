@@ -7,6 +7,7 @@ from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass
 import hashlib
 import json
+import os
 from pathlib import Path
 import random
 import re
@@ -516,11 +517,13 @@ def create_leakage_free_split(
     )
 
     yaml_output_path.parent.mkdir(parents=True, exist_ok=True)
+    rel_split_prefix = Path(
+        os.path.relpath(split_output_dir.resolve(), start=yaml_output_path.parent.resolve())
+    ).as_posix()
     yaml_payload = {
-        "path": str(split_output_dir.resolve()),
-        "train": "images/train",
-        "val": "images/val",
-        "test": "images/test",
+        "train": f"{rel_split_prefix}/images/train",
+        "val": f"{rel_split_prefix}/images/val",
+        "test": f"{rel_split_prefix}/images/test",
         "names": dict(CLASS_NAMES),
     }
     yaml_output_path.write_text(

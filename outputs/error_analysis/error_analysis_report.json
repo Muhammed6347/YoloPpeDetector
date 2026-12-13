@@ -1,0 +1,257 @@
+{
+  "weights": "C:\\Projects\\YoloPpeDetector\\runs\\detect\\yolo11m_ppe_30ep\\weights\\best.pt",
+  "split": "test",
+  "num_test_images": 150,
+  "skipped_unlabeled_images": [
+    "foto1..jpg"
+  ],
+  "conf_threshold": 0.25,
+  "iou_threshold": 0.5,
+  "overall_micro": {
+    "tp": 1741,
+    "fp": 216,
+    "fn": 408,
+    "precision": 0.8896,
+    "recall": 0.8101,
+    "f1": 0.848
+  },
+  "per_class_tp_fp_fn_hardest_first": [
+    {
+      "class_id": 7,
+      "class_name": "no_goggle",
+      "tp": 18,
+      "fp": 15,
+      "fn": 31,
+      "precision": 0.5455,
+      "recall": 0.3673,
+      "f1": 0.439
+    },
+    {
+      "class_id": 6,
+      "class_name": "no_helmet",
+      "tp": 72,
+      "fp": 14,
+      "fn": 48,
+      "precision": 0.8372,
+      "recall": 0.6,
+      "f1": 0.699
+    },
+    {
+      "class_id": 8,
+      "class_name": "no_gloves",
+      "tp": 95,
+      "fp": 12,
+      "fn": 51,
+      "precision": 0.8879,
+      "recall": 0.6507,
+      "f1": 0.751
+    },
+    {
+      "class_id": 9,
+      "class_name": "no_boots",
+      "tp": 80,
+      "fp": 12,
+      "fn": 39,
+      "precision": 0.8696,
+      "recall": 0.6723,
+      "f1": 0.7583
+    },
+    {
+      "class_id": 11,
+      "class_name": "no_vest",
+      "tp": 54,
+      "fp": 8,
+      "fn": 26,
+      "precision": 0.871,
+      "recall": 0.675,
+      "f1": 0.7606
+    },
+    {
+      "class_id": 3,
+      "class_name": "boots",
+      "tp": 280,
+      "fp": 73,
+      "fn": 81,
+      "precision": 0.7932,
+      "recall": 0.7756,
+      "f1": 0.7843
+    },
+    {
+      "class_id": 1,
+      "class_name": "gloves",
+      "tp": 231,
+      "fp": 26,
+      "fn": 53,
+      "precision": 0.8988,
+      "recall": 0.8134,
+      "f1": 0.854
+    },
+    {
+      "class_id": 10,
+      "class_name": "forklift",
+      "tp": 56,
+      "fp": 12,
+      "fn": 4,
+      "precision": 0.8235,
+      "recall": 0.9333,
+      "f1": 0.875
+    },
+    {
+      "class_id": 0,
+      "class_name": "helmet",
+      "tp": 190,
+      "fp": 11,
+      "fn": 29,
+      "precision": 0.9453,
+      "recall": 0.8676,
+      "f1": 0.9048
+    },
+    {
+      "class_id": 2,
+      "class_name": "vest",
+      "tp": 233,
+      "fp": 4,
+      "fn": 26,
+      "precision": 0.9831,
+      "recall": 0.8996,
+      "f1": 0.9395
+    },
+    {
+      "class_id": 5,
+      "class_name": "Person",
+      "tp": 332,
+      "fp": 24,
+      "fn": 14,
+      "precision": 0.9326,
+      "recall": 0.9595,
+      "f1": 0.9459
+    },
+    {
+      "class_id": 4,
+      "class_name": "goggles",
+      "tp": 100,
+      "fp": 5,
+      "fn": 6,
+      "precision": 0.9524,
+      "recall": 0.9434,
+      "f1": 0.9479
+    }
+  ],
+  "comparison_visuals": [
+    {
+      "file": "C:\\Projects\\YoloPpeDetector\\outputs\\error_analysis\\comparisons\\compare_01_train__source-b1fefd20600e005c88cb47ae2e41b8a6.jpg",
+      "image_name": "train__source-b1fefd20600e005c88cb47ae2e41b8a6.jpg",
+      "tp": 5,
+      "fp": 10,
+      "fn": 18,
+      "missed_classes": [
+        "Person",
+        "boots",
+        "no_boots",
+        "no_gloves",
+        "no_helmet",
+        "no_vest"
+      ],
+      "fp_classes": [
+        "Person",
+        "boots",
+        "helmet",
+        "vest"
+      ]
+    },
+    {
+      "file": "C:\\Projects\\YoloPpeDetector\\outputs\\error_analysis\\comparisons\\compare_02_train__source-c567c20479dfc3b1087b8cccd8b2cde1.jpg",
+      "image_name": "train__source-c567c20479dfc3b1087b8cccd8b2cde1.jpg",
+      "tp": 19,
+      "fp": 8,
+      "fn": 17,
+      "missed_classes": [
+        "boots",
+        "helmet",
+        "no_gloves",
+        "no_goggle"
+      ],
+      "fp_classes": [
+        "boots",
+        "no_boots",
+        "no_gloves"
+      ]
+    },
+    {
+      "file": "C:\\Projects\\YoloPpeDetector\\outputs\\error_analysis\\comparisons\\compare_03_train__source-fbb201fd66f289e3ad4e6f1a71c2a282.jpg",
+      "image_name": "train__source-fbb201fd66f289e3ad4e6f1a71c2a282.jpg",
+      "tp": 17,
+      "fp": 8,
+      "fn": 9,
+      "missed_classes": [
+        "helmet",
+        "no_boots",
+        "no_helmet",
+        "vest"
+      ],
+      "fp_classes": [
+        "boots",
+        "helmet",
+        "no_helmet",
+        "no_vest"
+      ]
+    },
+    {
+      "file": "C:\\Projects\\YoloPpeDetector\\outputs\\error_analysis\\comparisons\\compare_04_val__source-aace0a9a1ad6cbfe9e492e99b2eb14e4.jpg",
+      "image_name": "val__source-aace0a9a1ad6cbfe9e492e99b2eb14e4.jpg",
+      "tp": 16,
+      "fp": 8,
+      "fn": 8,
+      "missed_classes": [
+        "Person",
+        "boots",
+        "no_gloves",
+        "no_helmet"
+      ],
+      "fp_classes": [
+        "Person",
+        "boots",
+        "helmet",
+        "no_helmet"
+      ]
+    },
+    {
+      "file": "C:\\Projects\\YoloPpeDetector\\outputs\\error_analysis\\comparisons\\compare_05_val__source-884ce8ac82984a62565821b150882347.jpg",
+      "image_name": "val__source-884ce8ac82984a62565821b150882347.jpg",
+      "tp": 18,
+      "fp": 7,
+      "fn": 8,
+      "missed_classes": [
+        "boots",
+        "gloves",
+        "no_gloves",
+        "no_helmet"
+      ],
+      "fp_classes": [
+        "boots",
+        "gloves",
+        "helmet"
+      ]
+    },
+    {
+      "file": "C:\\Projects\\YoloPpeDetector\\outputs\\error_analysis\\comparisons\\compare_06_train__source-71be387025c1f8883e91518270cf0313.jpg",
+      "image_name": "train__source-71be387025c1f8883e91518270cf0313.jpg",
+      "tp": 19,
+      "fp": 6,
+      "fn": 17,
+      "missed_classes": [
+        "Person",
+        "boots",
+        "gloves",
+        "helmet",
+        "no_helmet",
+        "vest"
+      ],
+      "fp_classes": [
+        "Person",
+        "boots",
+        "helmet"
+      ]
+    }
+  ]
+}
