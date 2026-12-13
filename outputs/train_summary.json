@@ -1,0 +1,50 @@
+{
+  "model": "yolo11m.pt",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "vram_gb": 4.0,
+  "hyperparameters": {
+    "epochs": 30,
+    "imgsz": 640,
+    "batch": 4,
+    "amp": true,
+    "workers": 2,
+    "patience": 30,
+    "close_mosaic": 10,
+    "seed": 42,
+    "resumed_from": "C:\\Projects\\YoloPpeDetector\\runs\\detect\\yolo11m_ppe_30ep\\weights\\last.pt"
+  },
+  "pre_flight_leakage_check": {
+    "is_leak_free": true,
+    "counts_by_split": {
+      "train": 700,
+      "val": 150,
+      "test": 150
+    },
+    "unique_groups_by_split": {
+      "train": 682,
+      "val": 148,
+      "test": 148
+    }
+  },
+  "save_dir": "C:\\Projects\\YoloPpeDetector\\runs\\detect\\yolo11m_ppe_30ep",
+  "best_weights": "C:\\Projects\\YoloPpeDetector\\runs\\detect\\yolo11m_ppe_30ep\\weights\\best.pt",
+  "last_weights": "C:\\Projects\\YoloPpeDetector\\runs\\detect\\yolo11m_ppe_30ep\\weights\\last.pt",
+  "results_csv": "C:\\Projects\\YoloPpeDetector\\runs\\detect\\yolo11m_ppe_30ep\\results.csv",
+  "training_metrics": {
+    "completed_epochs": 30,
+    "best_epoch": 30,
+    "best_val_metrics": {
+      "precision": 0.89609,
+      "recall": 0.76197,
+      "mAP50": 0.81396,
+      "mAP50_95": 0.60543
+    },
+    "last_epoch_val_metrics": {
+      "epoch": 30,
+      "precision": 0.89609,
+      "recall": 0.76197,
+      "mAP50": 0.81396,
+      "mAP50_95": 0.60543
+    }
+  }
+}

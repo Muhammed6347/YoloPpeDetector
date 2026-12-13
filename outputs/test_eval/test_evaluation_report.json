@@ -1,0 +1,110 @@
+{
+  "weights": "C:\\Projects\\YoloPpeDetector\\runs\\detect\\yolo11m_ppe_30ep\\weights\\best.pt",
+  "dataset_yaml": "C:\\Projects\\YoloPpeDetector\\configs\\dataset.yaml",
+  "split": "test",
+  "device": "0",
+  "imgsz": 640,
+  "pre_flight_leakage_check": {
+    "is_leak_free": true,
+    "counts_by_split": {
+      "train": 700,
+      "val": 150,
+      "test": 150
+    },
+    "unique_groups_by_split": {
+      "train": 682,
+      "val": 148,
+      "test": 148
+    }
+  },
+  "overall_metrics": {
+    "precision": 0.86868,
+    "recall": 0.74664,
+    "mAP50": 0.80058,
+    "mAP50_95": 0.59857
+  },
+  "per_class_metrics_sorted_hardest_first": [
+    {
+      "class_id": 7,
+      "class_name": "no_goggle",
+      "mAP50": 0.40097,
+      "mAP50_95": 0.12062
+    },
+    {
+      "class_id": 6,
+      "class_name": "no_helmet",
+      "mAP50": 0.65922,
+      "mAP50_95": 0.41843
+    },
+    {
+      "class_id": 8,
+      "class_name": "no_gloves",
+      "mAP50": 0.71587,
+      "mAP50_95": 0.45389
+    },
+    {
+      "class_id": 11,
+      "class_name": "no_vest",
+      "mAP50": 0.72627,
+      "mAP50_95": 0.49707
+    },
+    {
+      "class_id": 9,
+      "class_name": "no_boots",
+      "mAP50": 0.73898,
+      "mAP50_95": 0.60369
+    },
+    {
+      "class_id": 3,
+      "class_name": "boots",
+      "mAP50": 0.81768,
+      "mAP50_95": 0.65605
+    },
+    {
+      "class_id": 1,
+      "class_name": "gloves",
+      "mAP50": 0.83983,
+      "mAP50_95": 0.67066
+    },
+    {
+      "class_id": 10,
+      "class_name": "forklift",
+      "mAP50": 0.9411,
+      "mAP50_95": 0.68209
+    },
+    {
+      "class_id": 4,
+      "class_name": "goggles",
+      "mAP50": 0.95822,
+      "mAP50_95": 0.72028
+    },
+    {
+      "class_id": 0,
+      "class_name": "helmet",
+      "mAP50": 0.90342,
+      "mAP50_95": 0.75658
+    },
+    {
+      "class_id": 2,
+      "class_name": "vest",
+      "mAP50": 0.93206,
+      "mAP50_95": 0.76394
+    },
+    {
+      "class_id": 5,
+      "class_name": "Person",
+      "mAP50": 0.97336,
+      "mAP50_95": 0.83956
+    }
+  ],
+  "sample_predictions": [
+    "C:\\Projects\\YoloPpeDetector\\outputs\\test_eval\\sample_predictions\\pred_train__source-2e27333e41769f0937c3111892af7957.jpg",
+    "C:\\Projects\\YoloPpeDetector\\outputs\\test_eval\\sample_predictions\\pred_train__source-bb1a432046e3dc54d4343db11452eef0.jpg",
+    "C:\\Projects\\YoloPpeDetector\\outputs\\test_eval\\sample_predictions\\pred_train__source-c567c20479dfc3b1087b8cccd8b2cde1.jpg",
+    "C:\\Projects\\YoloPpeDetector\\outputs\\test_eval\\sample_predictions\\pred_train__source-efa761a319a37ba07e58ccd0bc1a4003.jpg",
+    "C:\\Projects\\YoloPpeDetector\\outputs\\test_eval\\sample_predictions\\pred_train__ultralytics-ppe-nov2026-185.jpg",
+    "C:\\Projects\\YoloPpeDetector\\outputs\\test_eval\\sample_predictions\\pred_train__ultralytics-ppe-nov2026-212.jpg",
+    "C:\\Projects\\YoloPpeDetector\\outputs\\test_eval\\sample_predictions\\pred_train__ultralytics-ppe-nov2026-293.jpg",
+    "C:\\Projects\\YoloPpeDetector\\outputs\\test_eval\\sample_predictions\\pred_val__ultralytics-ppe-nov2026-347.jpg"
+  ]
+}
